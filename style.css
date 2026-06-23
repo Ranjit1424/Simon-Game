@@ -1,34 +1,232 @@
-body{
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
     text-align: center;
+    background: radial-gradient(circle at center, #20202a 0%, #08080a 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background-color 0.2s ease;
+}
+
+.game-error {
+    background: #4a0000 !important;
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #a0a0b0;
+    margin-top: 1rem;
+    transition: all 0.3s;
+}
+
+.score-board {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #f1f1f1;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.btn-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; 
+}
+
+.line-one, .line-two {
+    display: flex;
+    gap: 20px;
 }
 
 .btn {
-    height: 50px;
-    width: 50px;
-    border-radius: 20%;
-    border: 10px solid black;
-    margin: 2.5rem;
+    height: 160px;
+    width: 160px;
+    border-radius: 20px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
 }
- .btn-container{
-    display: flex;
-    justify-content: center;
-    
-} 
-.yellow{
-    background-color: #f99b45;
+
+/* Glassmorphism shine effect */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: all 0.5s;
 }
-.red{
-    background-color: #d95980;
+
+.btn:hover::after {
+    left: 200%;
 }
-.green{
-    background-color: #63aac0;
+
+.btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0,0,0,0.8);
 }
-.purpule{
-    background-color: #819ff9;
+
+.yellow {
+    background-color: #ffb703;
 }
-.flash{
-    background-color: white;
+.red {
+    background-color: #e63946;
 }
-.userflash{
-    background-color: black;
+.green {
+    background-color: #2a9d8f;
+}
+.purpule {
+    background-color: #7209b7;
+}
+
+/* Flashing effects */
+.flash.yellow {
+    background-color: #ffecd1;
+    box-shadow: 0 0 50px 10px rgba(255, 183, 3, 0.8), inset 0 0 20px #fff;
+    border-color: #ffffff;
+}
+.flash.red {
+    background-color: #ffe3e0;
+    box-shadow: 0 0 50px 10px rgba(230, 57, 70, 0.8), inset 0 0 20px #fff;
+    border-color: #ffffff;
+}
+.flash.green {
+    background-color: #e0fbf5;
+    box-shadow: 0 0 50px 10px rgba(42, 157, 143, 0.8), inset 0 0 20px #fff;
+    border-color: #ffffff;
+}
+.flash.purpule {
+    background-color: #e5d9f2;
+    box-shadow: 0 0 50px 10px rgba(114, 9, 183, 0.8), inset 0 0 20px #fff;
+    border-color: #ffffff;
+}
+
+.userflash {
+    background-color: #ffffff !important;
+    box-shadow: 0 0 40px #ffffff;
+    transform: scale(0.92);
+    border-color: #ffffff;
+}
+
+/* TIMER STYLES */
+.timer-container {
+    width: 300px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    margin-top: 15px;
+    overflow: hidden;
+    /* Box shadow to make it pop */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease;
+}
+
+.timer-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    background: #2a9d8f; /* start green */
+    border-radius: 5px;
+    /* Linear transition for a smooth reducing bar if updated frequently, 
+       but we will do it via CSS transition on width */
+    transition: width 0.1s linear, background-color 0.3s ease;
+}
+
+/* DYNAMIC LEVEL ESCALATIONS */
+
+/* Level 5+: Rotating Board */
+@keyframes rotateBoard {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.rotate {
+    animation: rotateBoard 20s linear infinite;
+}
+
+.rotate-fast {
+    animation: rotateBoard 10s linear infinite;
+}
+
+/* Level 10+: Pulsing Background */
+@keyframes pulseBg {
+    0% { background-color: #08080a; }
+    100% { background-color: #200000; }
+}
+
+.pulse-bg {
+    animation: pulseBg 1.5s infinite alternate !important;
+}
+
+/* SHOCKWAVE PARTICLES */
+.shockwave {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 0.6s linear ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
 }
